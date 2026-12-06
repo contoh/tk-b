@@ -2,7 +2,7 @@
 <html lang="id">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Latihan Surat Pendek TK B</title>
+<title>Latihan Soal TK B</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -92,8 +92,8 @@ main{padding-block:12px 32px}
 </style>
 
 <header class="top"><div class="wrap">
-<h1>Latihan Surat Pendek</h1>
-<p>TK B · hafalan juz 30 · dengarkan, lalu pilih jawabannya</p>
+<h1>Latihan Soal TK B</h1>
+<p>TK B · Surat Pendek dan Aqidah · dengarkan, lalu pilih jawabannya</p>
 </div></header>
 
 <main><div class="wrap" id="app"></div></main>
@@ -102,6 +102,125 @@ main{padding-block:12px 32px}
 {
 // Teks QPC Hafs dari quran.com (sama dengan halaman kelas 4): [nama, nomor surah, nomor ayat global sebelum ayat 1, ayat]
 const SURAH=[["Al-Fatihah",1,0,["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]],["An-Nas",114,6230,["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]],["Al-Falaq",113,6225,["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]],["Al-Ikhlas",112,6221,["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]],["Al-Lahab",111,6216,["تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ","مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ","وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ"]],["An-Nasr",110,6213,["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا"]],["Al-Kafirun",109,6207,["قُلۡ يَٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ"]],["Al-Kautsar",108,6204,["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ"]],["Al-Ma'un",107,6197,["أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ","فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ","وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ","فَوَيۡلٞ لِّلۡمُصَلِّينَ","ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ","ٱلَّذِينَ هُمۡ يُرَآءُونَ","وَيَمۡنَعُونَ ٱلۡمَاعُونَ"]],["Quraisy",106,6193,["لِإِيلَٰفِ قُرَيۡشٍ","إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ"]],["Al-Fil",105,6188,["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ","وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ","فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ"]],["Al-'Asr",103,6176,["وَٱلۡعَصۡرِ","إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"]]];
+
+// Aqidah: [materi, [[soal, jawaban benar, pengecoh 1, pengecoh 2, pengecoh 3], ...]]
+const AQIDAH=[
+["Mengenal Allah",[
+["Siapa yang menciptakan kita?","Allah","Ayah","Ibu","Guru"],
+["Allah itu ada berapa?","Satu","Dua","Tiga","Banyak"],
+["Siapa yang menciptakan langit dan bumi?","Allah","Manusia","Raja","Malaikat"],
+["Matahari, bulan, dan bintang diciptakan oleh siapa?","Allah","Manusia","Hewan","Pohon"],
+["Siapa yang menurunkan hujan?","Allah","Manusia","Pesawat","Gunung"],
+["Orang Islam menyembah siapa?","Allah","Patung","Matahari","Pohon besar"],
+["Kepada siapa kita berdoa dan meminta tolong?","Allah","Patung","Batu besar","Pohon"],
+["Kapan Allah melihat kita?","Setiap saat","Hanya siang hari","Hanya waktu shalat","Hanya di masjid"],
+["Apakah Allah pernah tidur?","Tidak pernah","Setiap malam","Kalau capek","Siang hari"],
+["Nama-nama Allah yang baik disebut …","Asmaul Husna","Rukun Islam","Rukun Iman","Kalimat syahadat"],
+["Ar-Rahman artinya Allah Maha …","Pengasih","Melihat","Mendengar","Merajai"],
+["Ar-Rahim artinya Allah Maha …","Penyayang","Pencipta","Melihat","Merajai"],
+["Al-Khaliq artinya Allah Maha …","Pencipta","Pengasih","Mendengar","Penyayang"],
+["Allah Maha Mendengar. Asmaul Husnanya adalah …","As-Sami'","Al-Bashir","Al-Malik","Ar-Rahim"],
+["Allahu Akbar artinya …","Allah Maha Besar","Allah Maha Esa","Segala puji bagi Allah","Dengan nama Allah"],
+["Allah memberi kita rezeki. Untuk bersyukur, kita mengucap …","Alhamdulillah","Astaghfirullah","Innalillahi","Assalamu'alaikum"],
+["Kalau melihat ciptaan Allah yang indah, kita mengucap …","Subhanallah","Astaghfirullah","Innalillahi","Bismillah"],
+["Karena Allah sayang kepada kita, kita harus …","Bersyukur kepada Allah","Lupa kepada Allah","Malas berdoa","Marah-marah"],
+["Surah yang menjelaskan bahwa Allah Maha Esa adalah …","Al-Ikhlas","Al-Fil","Al-Lahab","Quraisy"],
+["Di mana Allah?","Di atas langit, di atas 'Arsy","Di mana-mana","Di dalam masjid","Di dalam patung"],
+["Ibadah hanya boleh ditujukan kepada …","Allah","Nabi Muhammad","Malaikat","Orang shalih"],
+["Mengesakan Allah dalam ibadah disebut …","Tauhid","Syirik","Sombong","Malas"],
+["Berdoa atau menyembah selain Allah disebut …","Syirik","Tauhid","Ikhlas","Sabar"],
+["Dosa yang paling besar adalah …","Syirik, menyekutukan Allah","Lupa gosok gigi","Terlambat ke sekolah","Menangis"]]],
+["Mengenal Agama Islam",[
+["Arti kata Islam adalah …","Berserah diri kepada Allah","Marah","Cepat","Besar"],
+["Orang yang beragama Islam disebut …","Muslim","Muadzin","Musafir","Marbot"],
+["Tuhan orang Islam adalah …","Allah","Nabi Muhammad","Malaikat Jibril","Ka'bah"],
+["Kitab suci umat Islam adalah …","Al-Qur'an","Buku cerita","Kamus","Buku gambar"],
+["Al-Qur'an diturunkan Allah kepada …","Nabi Muhammad","Nabi Musa","Nabi Isa","Nabi Daud"],
+["Tempat ibadah orang Islam adalah …","Masjid","Pasar","Sekolah","Taman"],
+["Waktu shalat, kita menghadap kiblat, yaitu ke arah …","Ka'bah","Gunung","Laut","Matahari"],
+["Ka'bah ada di kota …","Makkah","Madinah","Jakarta","Kairo"],
+["Suara panggilan untuk shalat disebut …","Adzan","Doa","Dzikir","Shalawat"],
+["Kalau bertemu teman muslim, kita mengucap …","Assalamu'alaikum","Alhamdulillah","Astaghfirullah","Innalillahi"],
+["Jawaban salam Assalamu'alaikum adalah …","Wa'alaikumussalam","Alhamdulillah","Bismillah","Aamiin"],
+["Sebelum makan, kita mengucap …","Bismillah","Alhamdulillah","Astaghfirullah","Innalillahi"],
+["Sesudah makan, kita mengucap …","Alhamdulillah","Bismillah","Assalamu'alaikum","Astaghfirullah"],
+["Kalau berbuat salah, kita mengucap …","Astaghfirullah","Alhamdulillah","Subhanallah","Bismillah"],
+["Hari raya umat Islam ada berapa?","Dua","Tiga","Empat","Lima"],
+["Hari raya sesudah puasa Ramadhan adalah …","Idul Fitri","Idul Adha","Hari Kemerdekaan","Hari ulang tahun"],
+["Hari raya kurban disebut …","Idul Adha","Idul Fitri","Hari Kemerdekaan","Hari ulang tahun"],
+["Agama Islam mengajarkan kita untuk …","Berbuat baik dan saling menyayangi","Berbohong","Bertengkar","Malas belajar"]]],
+["Mengenal Nabi Muhammad",[
+["Nabi Muhammad lahir di kota …","Makkah","Madinah","Thaif","Jakarta"],
+["Nabi Muhammad lahir pada tahun …","Tahun Gajah","Tahun Kuda","Tahun Unta","Tahun Singa"],
+["Nabi Muhammad lahir pada bulan …","Rabiul Awal","Ramadhan","Syawal","Muharram"],
+["Nabi Muhammad lahir pada hari …","Senin","Jumat","Ahad","Sabtu"],
+["Ayah Nabi Muhammad bernama …","Abdullah","Abu Thalib","Abdul Muthalib","Abu Bakar"],
+["Ibu Nabi Muhammad bernama …","Aminah","Khadijah","Halimah","Fatimah"],
+["Kakek Nabi Muhammad bernama …","Abdul Muthalib","Abdullah","Abu Thalib","Umar"],
+["Paman yang mengasuh Nabi Muhammad bernama …","Abu Thalib","Abu Lahab","Abdullah","Abu Bakar"],
+["Ibu susu Nabi Muhammad bernama …","Halimah","Aminah","Khadijah","Aisyah"],
+["Waktu kecil, Nabi Muhammad bekerja …","Menggembala kambing","Menjadi raja","Menjadi tentara","Menjadi nelayan"],
+["Nabi Muhammad diberi gelar Al-Amin, artinya …","Orang yang dapat dipercaya","Orang yang kaya","Orang yang tinggi","Orang yang pemarah"],
+["Istri pertama Nabi Muhammad bernama …","Khadijah","Aminah","Halimah","Fatimah"],
+["Nabi Muhammad menerima wahyu pertama di …","Gua Hira","Gua Tsur","Gunung Uhud","Bukit Shafa"],
+["Malaikat yang membawa wahyu kepada Nabi Muhammad adalah …","Jibril","Mikail","Israfil","Izrail"],
+["Wahyu pertama dimulai dengan kata Iqra', artinya …","Bacalah","Tulislah","Larilah","Tidurlah"],
+["Nabi Muhammad hijrah dari Makkah ke kota …","Madinah","Thaif","Jakarta","Mesir"],
+["Nabi Muhammad adalah nabi yang …","Terakhir","Pertama","Kedua","Ketiga"],
+["Nabi yang pertama adalah …","Nabi Adam","Nabi Muhammad","Nabi Nuh","Nabi Musa"],
+["Kalau mendengar nama Nabi Muhammad, kita membaca …","Shalawat","Adzan","Iqamah","Takbir"],
+["Nabi Muhammad adalah …","Hamba Allah dan utusan Allah","Tuhan yang disembah","Malaikat","Raja yang kaya"],
+["Nabi Muhammad terkenal sangat …","Jujur dan dapat dipercaya","Suka berbohong","Pemarah","Pemalas"],
+["Cara kita mencintai Nabi Muhammad adalah …","Mengikuti sunnah (ajaran) Nabi","Menyembah Nabi","Berdoa kepada Nabi","Melupakan ajaran Nabi"]]],
+["Mengenal Para Sahabat",[
+["Teman-teman setia Nabi Muhammad disebut …","Sahabat","Malaikat","Nabi","Tetangga"],
+["Sahabat yang menemani Nabi Muhammad hijrah ke Madinah adalah …","Abu Bakar","Umar bin Khattab","Utsman bin Affan","Bilal bin Rabah"],
+["Laki-laki dewasa yang pertama masuk Islam adalah …","Abu Bakar","Umar bin Khattab","Utsman bin Affan","Ali bin Abi Thalib"],
+["Anak kecil yang pertama masuk Islam adalah …","Ali bin Abi Thalib","Abu Bakar","Umar bin Khattab","Bilal bin Rabah"],
+["Perempuan yang pertama masuk Islam adalah …","Khadijah","Aminah","Halimah","Fatimah"],
+["Abu Bakar diberi gelar Ash-Shiddiq, artinya …","Sangat jujur dan selalu membenarkan Nabi","Paling kuat","Paling kaya","Paling tinggi"],
+["Empat sahabat yang memimpin umat Islam sesudah Nabi wafat disebut …","Khulafaur Rasyidin","Rukun Islam","Rukun Iman","Asmaul Husna"],
+["Khalifah pertama sesudah Nabi Muhammad wafat adalah …","Abu Bakar","Umar bin Khattab","Utsman bin Affan","Ali bin Abi Thalib"],
+["Khalifah kedua adalah …","Umar bin Khattab","Abu Bakar","Utsman bin Affan","Ali bin Abi Thalib"],
+["Khalifah ketiga adalah …","Utsman bin Affan","Abu Bakar","Umar bin Khattab","Ali bin Abi Thalib"],
+["Khalifah keempat adalah …","Ali bin Abi Thalib","Abu Bakar","Umar bin Khattab","Utsman bin Affan"],
+["Umar bin Khattab terkenal sebagai sahabat yang …","Pemberani dan tegas","Penakut","Pemalas","Suka berbohong"],
+["Utsman bin Affan terkenal sebagai sahabat yang …","Dermawan dan pemalu","Penakut","Pemalas","Suka marah"],
+["Ali bin Abi Thalib terkenal sebagai sahabat yang …","Pintar dan pemberani","Penakut","Pemalas","Suka berbohong"],
+["Ali bin Abi Thalib adalah … Nabi Muhammad","Sepupu","Kakek","Ayah","Paman"],
+["Ali bin Abi Thalib menikah dengan putri Nabi yang bernama …","Fatimah","Khadijah","Aminah","Halimah"],
+["Sahabat yang menjadi muadzin pertama adalah …","Bilal bin Rabah","Abu Bakar","Umar bin Khattab","Ali bin Abi Thalib"],
+["Bilal bin Rabah terkenal karena …","Mengumandangkan adzan dengan suara merdu","Menjadi khalifah pertama","Menemani Nabi di Gua Tsur","Menikah dengan Fatimah"],
+["Manusia terbaik sesudah para nabi adalah …","Abu Bakar","Umar bin Khattab","Utsman bin Affan","Ali bin Abi Thalib"],
+["Kepada para sahabat Nabi, kita harus …","Mencintai dan menghormati mereka","Membenci mereka","Mencela mereka","Melupakan mereka"]]],
+["Mengenal Rukun Islam",[
+["Rukun Islam ada berapa?","Lima","Enam","Empat","Tiga"],
+["Rukun Islam yang pertama adalah …","Bersyahadat (dua kalimat syahadat)","Shalat","Puasa Ramadhan","Haji"],
+["Rukun Islam yang kedua adalah …","Shalat","Bersyahadat (dua kalimat syahadat)","Zakat","Haji"],
+["Rukun Islam yang ketiga adalah …","Zakat","Shalat","Puasa Ramadhan","Haji"],
+["Rukun Islam yang keempat adalah …","Puasa Ramadhan","Zakat","Shalat","Bersyahadat (dua kalimat syahadat)"],
+["Rukun Islam yang kelima adalah …","Haji bagi yang mampu","Zakat","Puasa Ramadhan","Shalat"],
+["Kalimat syahadat ada berapa?","Dua","Satu","Tiga","Lima"],
+["Laa ilaaha illallah artinya …","Tidak ada sesembahan yang benar selain Allah","Allah Maha Besar","Segala puji bagi Allah","Maha Suci Allah"],
+["Muhammadur Rasulullah artinya …","Muhammad adalah utusan Allah","Muhammad anak Abdullah","Muhammad lahir di Makkah","Muhammad nabi pertama"],
+["Shalat wajib dalam sehari semalam ada berapa kali?","Lima kali","Tiga kali","Dua kali","Tujuh kali"],
+["Sebelum shalat, kita harus …","Berwudhu","Makan","Tidur","Bermain"],
+["Shalat wajib waktu pagi sebelum matahari terbit adalah shalat …","Subuh","Dzuhur","Ashar","Isya"],
+["Shalat wajib waktu siang hari adalah shalat …","Dzuhur","Subuh","Maghrib","Isya"],
+["Shalat wajib waktu sore hari adalah shalat …","Ashar","Subuh","Isya","Dzuhur"],
+["Shalat wajib waktu matahari terbenam adalah shalat …","Maghrib","Subuh","Dzuhur","Ashar"],
+["Shalat wajib waktu malam hari adalah shalat …","Isya","Subuh","Dzuhur","Ashar"],
+["Puasa wajib dilakukan pada bulan …","Ramadhan","Syawal","Muharram","Rabiul Awal"],
+["Saat puasa, kita tidak makan dan minum dari …","Subuh sampai Maghrib","Pagi sampai siang","Maghrib sampai Isya","Siang sampai sore"],
+["Makan sebelum Subuh di bulan puasa disebut …","Sahur","Berbuka","Sarapan","Makan siang"],
+["Makan waktu Maghrib sesudah puasa disebut …","Berbuka puasa","Sahur","Sarapan","Makan siang"],
+["Zakat fitrah dibayar pada bulan …","Ramadhan","Muharram","Rabiul Awal","Dzulhijjah"],
+["Zakat fitrah biasanya berupa …","Beras","Mainan","Baju","Buku"],
+["Zakat diberikan kepada …","Orang miskin yang membutuhkan","Orang kaya","Penjual mainan","Hewan peliharaan"],
+["Ibadah haji dilaksanakan di kota …","Makkah","Madinah","Jakarta","Kairo"],
+["Haji wajib bagi orang Islam yang …","Mampu","Masih kecil","Tidak punya biaya","Sedang sakit"]]]
+];
+const TOPICS=AQIDAH.map(x=>x[0]);
 
 const TYPES={
   lanjut:["Sambung ayat","Dengar ayat, pilih ayat sesudahnya"],
@@ -113,16 +232,30 @@ const NAMES=SURAH.map(s=>s[0]);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p3=n=>String(n).padStart(3,"0");
-const L="ABCD";
+const L="ABC";
+const NW=L.length-1; // jumlah pengecoh per soal: 3 pilihan untuk anak TK B
 
-// Bacaan Mishary Alafasy: file lokal di audio/, cadangan dari internet
+// Bacaan Mishary Alafasy: file lokal di audio/, cadangan dari internet.
+// Soal Aqidah dibacakan dengan suara bawaan browser (Web Speech API), bahasa Indonesia.
 const au=new Audio();let auBtn=null;
-function stopAudio(){au.pause();if(auBtn){auBtn.textContent=auBtn.dataset.label;auBtn.classList.remove("on")}auBtn=null}
-function playAy(ay,btn){
+const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+let idVoice=null;
+const pickVoice=()=>{idVoice=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang))||null};
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const say=t=>TTS?{say:t}:null;
+function stopAudio(){au.pause();if(TTS)speechSynthesis.cancel();if(auBtn){auBtn.textContent=auBtn.dataset.label;auBtn.classList.remove("on")}auBtn=null}
+function speak(text,btn){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="id-ID";if(idVoice)u.voice=idVoice;u.rate=.9;
+  u.onend=u.onerror=()=>{if(auBtn===btn)stopAudio()};
+  speechSynthesis.speak(u);
+}
+function play(item,btn){
   if(auBtn===btn){stopAudio();return}
   stopAudio();
   auBtn=btn;btn.textContent="■";if(btn.classList.contains("main"))btn.textContent="■ Berhenti";btn.classList.add("on");
-  const f=p3(ay.sn)+p3(ay.v);
+  if(item.say){speak(item.say,btn);return}
+  const ay=item,f=p3(ay.sn)+p3(ay.v);
   const srcs=[`audio/${f}.mp3`,`https://everyayah.com/data/Alafasy_64kbps/${f}.mp3`,`https://verses.quran.com/Alafasy/mp3/${f}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ay.off+ay.v}.mp3`];
   let k=0;
   const fail=()=>{if(auBtn!==btn)return;btn.textContent=btn.classList.contains("main")?"Audio gagal, cek internet":"✕";btn.classList.remove("on");auBtn=null};
@@ -133,9 +266,9 @@ function playAy(ay,btn){
 }
 
 // Soal dibuat langsung dari teks mushaf; pengecoh diacak ulang setiap mulai
-function pick3(ans,primary,secondary){
+function pickW(ans,primary,secondary){
   const seen=new Set([ans.t]),r=[];
-  for(const c of [...shuffle(primary),...shuffle(secondary)]){if(r.length===3)break;if(seen.has(c.t))continue;seen.add(c.t);r.push(c)}
+  for(const c of [...shuffle(primary),...shuffle(secondary)]){if(r.length===NW)break;if(seen.has(c.t))continue;seen.add(c.t);r.push(c)}
   return r;
 }
 const ayOpt=ay=>({id:ay.sn+":"+ay.v,ay});
@@ -149,54 +282,72 @@ function gen(){
     for(let i=0;i<vs.length-1;i++){
       if(cnt[vs[i]]>1)continue;
       const ans=mine[i+1];
-      const ds=pick3(ans,mine.filter(a=>a.v!==i+1&&a.v!==i+2),rest);
+      const ds=pickW(ans,mine.filter(a=>a.v!==i+1&&a.v!==i+2),rest);
       out.lanjut.push({k:"lanjut",name,tag:`QS ${name}: ${i+1}`,q:"Ayat sesudahnya apa?",p:mine[i],a:ans.sn+":"+ans.v,opts:[ans,...ds].map(ayOpt)});
     }
     // Tebak surah
     for(const ay of mine){
       if(AYAT.some(o=>o.sn!==sn&&o.t===ay.t))continue;
-      const ds=shuffle(NAMES.filter(n=>n!==name)).slice(0,3);
+      const ds=shuffle(NAMES.filter(n=>n!==name)).slice(0,NW);
       out.surah.push({k:"surah",name,tag:"Tebak surah",q:"Ini surah apa?",p:ay,a:name,opts:[name,...ds].map(n=>({id:n,txt:"Surah "+n}))});
     }
     // Awal surah
     const first=mine[0];
-    const ds=pick3(first,[],SURAH.filter(s=>s[1]!==sn).map(s=>AYAT.find(a=>a.sn===s[1]&&a.v===1)));
+    const ds=pickW(first,[],SURAH.filter(s=>s[1]!==sn).map(s=>AYAT.find(a=>a.sn===s[1]&&a.v===1)));
     out.awal.push({k:"awal",name,tag:"Awal surah",q:`Surah ${name} dimulai dengan ayat apa?`,a:first.sn+":1",opts:[first,...ds].map(ayOpt)});
   }
   return out;
 }
-function pool(){const g=gen();return [...cfg.types].flatMap(t=>g[t])}
-// Ambil soal bergantian dari tiap jenis, supaya campurannya rata
+// Soal per kelompok: jenis soal untuk Surat Pendek, materi untuk Aqidah
+function groups(){
+  const out={};
+  if(cfg.subj==="aqidah"){
+    for(const [t,qs] of AQIDAH)if(cfg.topics.has(t))out[t]=qs.map(([q,a,...w])=>({k:"aqidah",name:t,tag:t,q,a,opts:[a,...shuffle(w).slice(0,NW)].map(x=>({id:x,txt:x}))}));
+  }else{
+    const g=gen();for(const t of cfg.types)out[t]=g[t];
+  }
+  return out;
+}
+function pool(){return Object.values(groups()).flat()}
+// Ambil soal bergantian dari tiap kelompok, supaya campurannya rata
 function deal(){
-  const g=gen(),lists=[...cfg.types].map(t=>shuffle(g[t])).filter(l=>l.length),qs=[];
+  const lists=Object.values(groups()).map(shuffle).filter(l=>l.length),qs=[];
   while(qs.length<cfg.n&&lists.some(l=>l.length))for(const l of shuffle(lists)){if(l.length&&qs.length<cfg.n)qs.push(l.pop())}
   return shuffle(qs);
 }
 
 const app=document.getElementById("app");
-let cfg={surah:new Set(NAMES),types:new Set(Object.keys(TYPES)),n:10,auto:true};
+let cfg={subj:"surat",surah:new Set(NAMES),types:new Set(Object.keys(TYPES)),topics:new Set(TOPICS),n:10,auto:true};
 let st=null;
 
 function setup(){
-  const p=pool().length;
+  const p=pool().length,aq=cfg.subj==="aqidah";
   const all=cfg.surah.size===NAMES.length;
-  app.innerHTML=`<section class="panel">
-  <h2>Pilih latihan</h2>
-  <div class="lbl">Surah</div>
+  const nAq=AQIDAH.reduce((s,x)=>s+x[1].length,0);
+  const subjBtn=(k,b,d)=>`<button class="opt" data-sj="${k}" aria-pressed="${cfg.subj===k}"><b>${b}</b><span>${d}</span></button>`;
+  const surat=`<div class="lbl">Surah</div>
   <div class="chips">${SURAH.map(([n,,,vs])=>`<button class="chip" data-su="${esc(n)}" aria-pressed="${cfg.surah.has(n)}">${esc(n)} <small>${vs.length} ayat</small></button>`).join("")}
   <button class="ghost" id="all">${all?"Kosongkan":"Pilih semua"}</button></div>
   <div class="lbl">Jenis soal</div>
-  <div class="subj">${Object.entries(TYPES).map(([k,[b,d]])=>`<button class="opt" data-ty="${k}" aria-pressed="${cfg.types.has(k)}"><b>${b}</b><span>${d}</span></button>`).join("")}</div>
+  <div class="subj">${Object.entries(TYPES).map(([k,[b,d]])=>`<button class="opt" data-ty="${k}" aria-pressed="${cfg.types.has(k)}"><b>${b}</b><span>${d}</span></button>`).join("")}</div>`;
+  const aqidah=`<div class="lbl">Materi</div>
+  <div class="chips">${AQIDAH.map(([t,qs])=>`<button class="chip" data-tp="${esc(t)}" aria-pressed="${cfg.topics.has(t)}">${esc(t)} <small>${qs.length} soal</small></button>`).join("")}</div>`;
+  app.innerHTML=`<section class="panel">
+  <h2>Pilih latihan</h2>
+  <div class="subj">${subjBtn("surat","Surat Pendek",`${SURAH.length} surah juz 30`)}${subjBtn("aqidah","Aqidah",`${AQIDAH.length} materi, ${nAq} soal`)}</div>
+  ${aq?aqidah:surat}
   <div class="lbl">Jumlah soal</div>
   <div class="chips">${[5,10,15,20,30].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${cfg.n===n}">${n}</button>`).join("")}</div>
   <div class="lbl">Suara</div>
-  <div class="chips"><button class="chip" id="auto" aria-pressed="${cfg.auto}">🔊 Putar ayat soal otomatis</button></div>
-  <button class="go" id="start" ${p?"":"disabled"}>${p?`Mulai · ${Math.min(cfg.n,p)} soal`:"Pilih surah dan jenis soal dulu"}</button>
-  <p class="note">Untuk orang tua: dampingi anak dan bacakan pertanyaannya. Tekan 🔊 untuk mendengar bacaan Syaikh Mishary Alafasy, termasuk tiap pilihan jawaban. Soal dan urutan pilihan diacak setiap mulai.</p>
+  <div class="chips"><button class="chip" id="auto" aria-pressed="${cfg.auto}">🔊 ${aq?"Bacakan soal otomatis":"Putar ayat soal otomatis"}</button></div>
+  <button class="go" id="start" ${p?"":"disabled"}>${p?`Mulai · ${Math.min(cfg.n,p)} soal`:aq?"Pilih materi dulu":"Pilih surah dan jenis soal dulu"}</button>
+  <p class="note">Untuk orang tua: dampingi anak. ${aq?(TTS?"Tekan 🔊 supaya soal dan tiap pilihan jawaban dibacakan. Suaranya memakai suara bahasa Indonesia di HP atau laptop, kalau ada.":"Browser ini tidak bisa membacakan soal, jadi bacakan soalnya untuk anak."):"Tekan 🔊 untuk mendengar bacaan Syaikh Mishary Alafasy, termasuk tiap pilihan jawaban."} Soal dan urutan pilihan diacak setiap mulai.</p>
   </section>`;
+  app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{cfg.subj=b.dataset.sj;setup()});
   app.querySelectorAll("[data-su]").forEach(b=>b.onclick=()=>{const n=b.dataset.su;cfg.surah.has(n)?cfg.surah.delete(n):cfg.surah.add(n);setup()});
-  document.getElementById("all").onclick=()=>{cfg.surah=all?new Set():new Set(NAMES);setup()};
+  document.getElementById("all")?.addEventListener("click",()=>{cfg.surah=all?new Set():new Set(NAMES);setup()});
   app.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{const k=b.dataset.ty;cfg.types.has(k)?cfg.types.delete(k):cfg.types.add(k);setup()});
+  app.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const t=b.dataset.tp;cfg.topics.has(t)?cfg.topics.delete(t):cfg.topics.add(t);setup()});
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;setup()});
   document.getElementById("auto").onclick=()=>{cfg.auto=!cfg.auto;setup()};
   document.getElementById("start").onclick=()=>begin(deal());
@@ -206,38 +357,40 @@ function begin(src){
   render(true);
 }
 function advance(){stopAudio();st.i++;st.pick=null;st.i<st.qs.length?render(true):result();window.scrollTo({top:0})}
-function optHtml(q,o,k,done){
+function optHtml(q,o,k,done,canPlay){
   let c="";if(done){if(o.id===q.a)c="ok";else if(o.id===st.pick)c="no"}
   const body=o.ay?`<span class="ar" dir="rtl" lang="ar">${esc(o.ay.t)}</span>`:`<span>${esc(o.txt)}</span>`;
-  const play=o.ay?`<button class="lb" data-play="${k+1}" data-label="🔊" aria-label="Dengarkan pilihan ${L[k]}">🔊</button>`:"";
+  const play=canPlay?`<button class="lb" data-play="${k+1}" data-label="🔊" aria-label="${o.ay?"Dengarkan":"Bacakan"} pilihan ${L[k]}">🔊</button>`:"";
   return `<div class="orow"><button class="ans ${c} ${o.ay?"arq":""}" data-k="${k}" ${done?"disabled":""}><span class="bub">${L[k]}</span>${body}</button>${play}</div>`;
 }
 function render(fresh){
   const {qs,i,res}=st,q=qs[i],ok=res.filter(r=>r.ok).length,done=st.pick!==null;
-  const plays=[q.p,...q.opts.map(o=>o.ay)];
-  const right=q.opts.findIndex(o=>o.id===q.a);
+  // plays[0] = ayat soal, atau soalnya dibacakan; plays[k+1] = pilihan ke-k
+  const plays=[q.p||say(q.q),...q.opts.map(o=>o.ay||say(o.txt))];
+  const right=q.opts.findIndex(o=>o.id===q.a),ro=q.opts[right];
+  const main=q.p?`<p class="ayat" dir="rtl" lang="ar">${esc(q.p.t)}</p><button class="lb main" data-play="0" data-label="🔊 Dengarkan ayat">🔊 Dengarkan ayat</button>`:plays[0]?`<button class="lb main" data-play="0" data-label="🔊 Bacakan soal">🔊 Bacakan soal</button>`:"";
   app.innerHTML=`<div class="bar"><span>Soal ${i+1} dari ${qs.length}</span><span class="sc">⭐ ${ok}</span></div>
   <div class="prog"><i style="width:${(res.length/qs.length)*100}%"></i></div>
   <section class="qcard">
   <span class="tag">${esc(q.tag)}</span>
   <p class="qtext">${esc(q.q)}</p>
-  ${q.p?`<p class="ayat" dir="rtl" lang="ar">${esc(q.p.t)}</p><button class="lb main" data-play="0" data-label="🔊 Dengarkan ayat">🔊 Dengarkan ayat</button>`:""}
-  ${q.opts.map((o,k)=>optHtml(q,o,k,done)).join("")}
-  <p class="fb ${done?(st.pick===q.a?"ok":"no"):""}">${done?(st.pick===q.a?"Benar! Hebat ⭐":`Belum tepat. Jawaban yang benar: ${L[right]}${q.k==="surah"?" (Surah "+esc(q.a)+")":""}`):""}</p>
+  ${main}
+  ${q.opts.map((o,k)=>optHtml(q,o,k,done,!!plays[k+1])).join("")}
+  <p class="fb ${done?(st.pick===q.a?"ok":"no"):""}">${done?(st.pick===q.a?"Benar! Hebat ⭐":`Belum tepat. Jawaban yang benar: ${L[right]}${ro.txt?" ("+esc(ro.txt)+")":""}`):""}</p>
   <div class="nav">${done?`<button class="go" id="next">${i+1<qs.length?"Soal berikutnya":"Lihat hasil"}</button>`:""}</div>
   <div class="strip">${qs.map((_,k)=>`<i class="${res[k]?(res[k].ok?"ok":"no"):""} ${k===i?"cur":""}"></i>`).join("")}</div>
   </section>
   <p class="note"><button class="ghost" id="quit">Kembali ke menu</button></p>`;
   app.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{stopAudio();const o=q.opts[+b.dataset.k];st.pick=o.id;st.res.push({ok:o.id===q.a,q,pick:o});render(false);document.getElementById("next")?.focus()});
-  app.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>playAy(plays[+b.dataset.play],b));
+  app.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>play(plays[+b.dataset.play],b));
   const nx=document.getElementById("next");if(nx)nx.onclick=advance;
   document.getElementById("quit").onclick=()=>{stopAudio();st=null;setup()};
-  if(fresh&&cfg.auto&&q.p)playAy(q.p,app.querySelector('[data-play="0"]'));
+  if(fresh&&cfg.auto&&plays[0])play(plays[0],app.querySelector('[data-play="0"]'));
 }
 function result(){
   const {res}=st,ok=res.filter(r=>r.ok).length,n=res.length,v=ok/n;
   const wrong=res.filter(r=>!r.ok);
-  const msg=v===1?"MasyaAllah, semuanya benar!":v>=.8?"Hebat! Tinggal sedikit lagi.":v>=.5?"Bagus! Yuk dengarkan lagi surahnya, lalu coba lagi.":"Ayo belajar lagi, pasti bisa!";
+  const msg=v===1?"MasyaAllah, semuanya benar!":v>=.8?"Hebat! Tinggal sedikit lagi.":v>=.5?`Bagus! Yuk ${res[0].q.k==="aqidah"?"pelajari lagi materinya":"dengarkan lagi surahnya"}, lalu coba lagi.`:"Ayo belajar lagi, pasti bisa!";
   const show=r=>r.ay?`<span class="ar" dir="rtl" lang="ar">${esc(r.ay.t)}</span>`:esc(r.txt);
   app.innerHTML=`<section class="panel res">
   <h2>Hasil latihan</h2>
