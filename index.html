@@ -93,7 +93,7 @@ main{padding-block:12px 32px}
 
 <header class="top"><div class="wrap">
 <h1>Latihan Soal TK B</h1>
-<p>TK B · Surat Pendek dan Aqidah · dengarkan, lalu pilih jawabannya</p>
+<p>TK B · Surat Pendek, Aqidah, dan Siroh · dengarkan, lalu pilih jawabannya</p>
 </div></header>
 
 <main><div class="wrap" id="app"></div></main>
@@ -225,7 +225,113 @@ const AQIDAH=[
 ["Ibadah haji dilaksanakan di kota …","Makkah","Madinah","Jakarta","Kairo"],
 ["Haji wajib bagi orang Islam yang …","Mampu","Masih kecil","Tidak punya biaya","Sedang sakit"]]]
 ];
-const TOPICS=AQIDAH.map(x=>x[0]);
+
+// Siroh: dari "Sirah Para Nabi Bagian 1", pedoman guru dan orang tua KB-TK AIS, sesuai kisi-kisi semester 1. Format sama dengan AQIDAH.
+const SIROH=[
+["Nabi Muhammad",[
+["Nabi Muhammad lahir di kota …","Makkah","Madinah","Thaif","Palestina"],
+["Nabi Muhammad lahir pada bulan …","Rabiul Awal","Ramadhan","Syawal","Muharram"],
+["Ayah Nabi Muhammad bernama …","Abdullah","Abu Thalib","Abdul Muthalib","Azar"],
+["Ibu Nabi Muhammad bernama …","Aminah","Hajar","Halimah","Khadijah"],
+["Kakek yang memberi nama Muhammad adalah …","Abdul Muthalib","Abdullah","Abu Thalib","Abu Lahab"],
+["Ibu susu Nabi Muhammad bernama …","Halimah As-Sa'diyah","Aminah","Khadijah","Hajar"],
+["Sesudah kakeknya wafat, Nabi Muhammad diasuh oleh pamannya, yaitu …","Abu Thalib","Abu Lahab","Abdullah","Abu Bakar"],
+["Kaumnya memberi Nabi Muhammad gelar Al-Amin, artinya …","Orang yang dapat dipercaya","Orang yang kaya","Orang yang kuat","Orang yang tinggi"],
+["Sebelum menjadi rasul, ada … di Makkah yang mengucapkan salam kepada Nabi","Batu","Unta","Burung","Kambing"],
+["Nabi Muhammad diangkat menjadi nabi pada umur …","40 tahun","10 tahun","20 tahun","63 tahun"],
+["Wahyu pertama turun ketika Nabi berada di …","Gua Hira","Gua Tsur","Bukit Shafa","Ka'bah"],
+["Malaikat yang menyampaikan wahyu kepada Nabi Muhammad adalah …","Jibril","Mikail","Israfil","Izrail"],
+["Malaikat Jibril berkata kepada Nabi: …","Bacalah!","Tidurlah!","Pergilah!","Makanlah!"],
+["Wahyu yang pertama turun adalah …","Surat Al-'Alaq ayat 1 sampai 5","Surat Al-Fatihah","Surat Al-Ikhlas","Surat An-Nas"],
+["Sepulang dari Gua Hira, Nabi minta diselimuti di rumah istrinya, yaitu …","Khadijah","Aminah","Halimah","Fatimah"],
+["Nabi Muhammad mengajak manusia untuk …","Menyembah Allah saja dan meninggalkan syirik","Menyembah patung","Menyembah matahari","Menyembah bintang"],
+["Nabi Muhammad berdakwah di Makkah selama …","13 tahun","3 tahun","40 tahun","63 tahun"],
+["Allah memerintahkan Nabi Muhammad hijrah ke kota …","Madinah","Thaif","Palestina","Babilonia"],
+["Nabi Muhammad wafat pada umur …","63 tahun","40 tahun","13 tahun","100 tahun"],
+["Nabi Muhammad wafat di kota …","Madinah","Makkah","Thaif","Palestina"],
+["Sesudah Nabi Muhammad, apakah ada nabi lagi?","Tidak ada, beliau nabi terakhir","Ada satu lagi","Ada banyak","Ada setiap tahun"]]],
+["Nabi Adam",[
+["Manusia pertama yang diciptakan Allah adalah …","Nabi Adam","Nabi Nuh","Nabi Ibrahim","Nabi Muhammad"],
+["Nabi Adam diciptakan Allah dari …","Tanah","Api","Cahaya","Air"],
+["Nabi Adam adalah bapak dari …","Semua manusia","Semua malaikat","Semua jin","Semua hewan"],
+["Istri Nabi Adam bernama …","Hawa","Hajar","Saroh","Aminah"],
+["Hawa diciptakan Allah dari …","Tulang rusuk Nabi Adam","Api","Cahaya","Batu"],
+["Tinggi Nabi Adam adalah …","60 hasta, sekitar 30 meter","1 meter","2 meter","5 meter"],
+["Sebelum turun ke bumi, Nabi Adam dan Hawa tinggal di …","Surga","Gua","Kapal","Gunung"],
+["Siapa yang tidak mau sujud kepada Nabi Adam?","Iblis","Malaikat Jibril","Malaikat Mikail","Hawa"],
+["Iblis tidak mau sujud kepada Nabi Adam karena …","Sombong","Sakit","Tidur","Takut"],
+["Iblis diciptakan dari …","Api","Tanah","Cahaya","Air"],
+["Siapa yang menggoda Nabi Adam dan Hawa?","Iblis","Malaikat","Habil","Qabil"],
+["Nabi Adam dan Hawa diturunkan ke bumi karena …","Memakan buah dari pohon yang dilarang Allah","Bertengkar","Tidak shalat","Tersesat di jalan"],
+["Sesudah berbuat salah, Nabi Adam dan Hawa …","Bertaubat dan Allah mengampuni mereka","Marah-marah","Bersembunyi","Pergi bermain"],
+["Anak Nabi Adam yang kurbannya diterima Allah adalah …","Habil","Qabil","Kan'an","Ismail"],
+["Habil berkurban dengan …","Hewan ternak yang terbaik","Tanaman yang jelek","Batu","Mainan"],
+["Anak Nabi Adam yang membunuh saudaranya adalah …","Qabil","Habil","Kan'an","Sam"],
+["Hewan yang mengajari Qabil cara mengubur saudaranya adalah …","Burung gagak","Unta","Kambing","Ikan"]]],
+["Nabi Nuh",[
+["Nabi Nuh mengajak kaumnya untuk …","Menyembah Allah saja dan meninggalkan syirik","Menyembah patung","Membuat patung","Menyembah bintang"],
+["Kesyirikan pertama kali terjadi pada zaman nabi …","Nuh","Adam","Ibrahim","Muhammad"],
+["Kaum Nabi Nuh menyembah …","Patung-patung","Matahari","Bintang","Api"],
+["Siapa yang membisikkan kaum Nabi Nuh untuk membuat patung?","Setan","Malaikat","Nabi Nuh","Burung"],
+["Nabi Nuh berdakwah selama …","950 tahun","13 tahun","40 tahun","63 tahun"],
+["Nabi Nuh berdakwah siang dan malam dengan sangat …","Sabar","Marah","Malas","Takut"],
+["Allah memerintahkan Nabi Nuh membuat …","Kapal besar","Rumah","Masjid","Sumur"],
+["Kapal Nabi Nuh dibuat di …","Tengah daratan","Tengah laut","Dalam gua","Atas awan"],
+["Tanda banjir besar akan datang adalah …","Tungku api memancarkan air","Bintang jatuh","Gunung meletus","Bulan hilang"],
+["Siapa saja yang naik ke kapal Nabi Nuh?","Orang-orang beriman dan binatang sepasang-sepasang","Semua orang kafir","Hanya binatang","Hanya Nabi Nuh"],
+["Anak Nabi Nuh yang kafir dan tidak mau naik kapal bernama …","Kan'an","Sam","Ham","Yafits"],
+["Azab untuk kaum Nabi Nuh adalah …","Banjir besar","Petir dan hujan batu","Gempa bumi","Api"],
+["Kaum Nabi Nuh diazab karena …","Tidak mau beriman kepada Allah","Tidak mau mandi","Malas sekolah","Lupa makan"],
+["Kapal Nabi Nuh berhenti di …","Bukit Judi","Gua Hira","Bukit Shafa","Gunung Uhud"]]],
+["Nabi Sholeh",[
+["Nabi Sholeh diutus kepada kaum …","Tsamud","'Aad","Babil","Hiran"],
+["Nabi Sholeh adalah keturunan nabi …","Nuh","Ibrahim","Ismail","Muhammad"],
+["Kaum Tsamud pandai …","Memahat gunung batu menjadi rumah","Membuat kapal besar","Membuat patung emas","Menangkap ikan"],
+["Nabi Sholeh mengajak kaumnya untuk …","Menyembah Allah saja dan meninggalkan syirik","Menyembah berhala","Menyembah matahari","Membuat patung"],
+["Mukjizat yang diminta kaum Tsamud adalah …","Unta betina yang keluar dari batu","Kapal besar","Air zamzam","Api yang dingin"],
+["Unta Nabi Sholeh keluar dari …","Batu","Laut","Awan","Pohon"],
+["Sesudah unta keluar dari batu, kaum Tsamud …","Sebagian beriman, tetapi kebanyakan tetap kafir","Semuanya beriman","Semuanya pindah","Semuanya tidur"],
+["Kaum Tsamud mengambil … dari unta itu","Susunya","Telurnya","Madunya","Bulunya"],
+["Apa yang dilakukan kaum Tsamud yang kafir kepada unta itu?","Menyembelihnya","Merawatnya","Memandikannya","Memberinya makan"],
+["Orang yang menyembelih unta Nabi Sholeh bernama …","Qudar bin Salif","Qabil","Kan'an","Azar"],
+["Sesudah unta disembelih, azab datang setelah …","3 hari","7 hari","40 hari","1 tahun"],
+["Azab untuk kaum Tsamud adalah …","Petir dan hujan batu","Banjir besar","Angin kencang","Api"]]],
+["Nabi Ibrohim",[
+["Ayah Nabi Ibrahim bernama …","Azar","Abdullah","Abdul Muthalib","Ismail"],
+["Ayah Nabi Ibrahim bekerja …","Membuat dan menjual patung","Membuat kapal","Menggembala kambing","Menangkap ikan"],
+["Nabi Ibrahim lahir di kota …","Babilonia","Makkah","Madinah","Palestina"],
+["Istri Nabi Ibrahim bernama …","Saroh dan Hajar","Hawa","Aminah dan Halimah","Khadijah"],
+["Keponakan Nabi Ibrahim yang juga menjadi nabi adalah …","Nabi Luth","Nabi Nuh","Nabi Sholeh","Nabi Adam"],
+["Nabi Ibrahim mengajak kaumnya untuk …","Menyembah Allah saja dan meninggalkan syirik","Menyembah patung","Menyembah bintang","Menyembah matahari"],
+["Kaum Nabi Ibrahim yang menyembah bintang, bulan, dan matahari adalah kaum …","Hiran","Babil","Tsamud","'Aad"],
+["Kaum Nabi Ibrahim yang menyembah patung adalah kaum …","Babil","Hiran","Tsamud","Quraisy"],
+["Nabi Ibrahim menyadarkan kaum Hiran dengan mengajak mereka berpikir tentang …","Bintang, bulan, dan matahari","Kapal besar","Unta dari batu","Air zamzam"],
+["Nabi Ibrahim menghancurkan patung-patung dengan …","Kapak","Api","Air","Tali"],
+["Patung yang tidak dihancurkan Nabi Ibrahim adalah patung yang …","Paling besar","Paling kecil","Paling depan","Paling jelek"],
+["Karena menghancurkan patung, kaum Babil menghukum Nabi Ibrahim dengan …","Membakarnya","Menenggelamkannya","Mengurungnya di gua","Mengusirnya ke laut"],
+["Ketika dilempar ke dalam api, Nabi Ibrahim mengucap …","Hasbunallah wa ni'mal wakil","Alhamdulillah","Astaghfirullah","Innalillahi"],
+["Allah menyelamatkan Nabi Ibrahim dengan …","Menjadikan api itu dingin","Menurunkan hujan","Mengirim burung","Memindahkannya ke kapal"],
+["Kitab yang Allah turunkan kepada Nabi Ibrahim berupa …","Suhuf (lembaran)","Al-Qur'an","Taurat","Zabur"]]],
+["Nabi Ismail",[
+["Ayah Nabi Ismail adalah …","Nabi Ibrahim","Nabi Nuh","Nabi Adam","Nabi Sholeh"],
+["Ibu Nabi Ismail bernama …","Hajar","Saroh","Hawa","Aminah"],
+["Nabi Ismail lahir di …","Palestina","Makkah","Babilonia","Madinah"],
+["Nabi Ismail dan ibunya tinggal di kota …","Makkah","Palestina","Babilonia","Madinah"],
+["Nabi Ibrahim meninggalkan bekal untuk Hajar dan Ismail berupa …","Kurma dan air","Roti dan susu","Nasi dan ikan","Buah apel"],
+["Hajar mencari air dengan berlari di antara bukit …","Shafa dan Marwah","Uhud dan Judi","Hira dan Tsur","Judi dan Uhud"],
+["Hajar bolak-balik di antara dua bukit itu sebanyak …","Tujuh kali","Tiga kali","Lima kali","Sepuluh kali"],
+["Siapa yang menggali tanah sampai keluar air untuk Hajar dan Ismail?","Malaikat Jibril","Nabi Ibrahim","Hajar","Nabi Ismail"],
+["Air yang keluar itu disebut air …","Zamzam","Hujan","Laut","Sungai"],
+["Nabi Ibrahim bermimpi …","Menyembelih Nabi Ismail","Membuat kapal","Pergi ke Babilonia","Menghancurkan patung"],
+["Ketika tahu akan disembelih, Nabi Ismail bersikap …","Sabar dan tidak takut","Menangis dan lari","Marah","Bersembunyi"],
+["Allah mengganti Nabi Ismail dengan …","Kambing kibasy putih yang besar dan bertanduk","Unta","Sapi kecil","Ayam"],
+["Dari kisah ini, umat Islam berkurban pada hari raya …","Idul Adha","Idul Fitri","Hari Jumat","Hari Senin"],
+["Nabi Ismail membangun … bersama ayahnya","Ka'bah","Kapal","Rumah di gunung batu","Patung"],
+["Nabi Ismail terkenal sebagai orang yang …","Menepati janji","Suka berbohong","Pemarah","Pemalas"],
+["Nabi Ismail menyuruh keluarganya untuk …","Shalat dan zakat","Menyembah patung","Bermain terus","Tidur terus"]]]
+];
+// Pelajaran yang soalnya dari bank materi (bukan dari teks mushaf)
+const BANKS={aqidah:["Aqidah",AQIDAH],siroh:["Siroh",SIROH]};
 
 const TYPES={
   lanjut:["Sambung ayat","Dengar ayat, pilih ayat sesudahnya"],
@@ -303,11 +409,11 @@ function gen(){
   }
   return out;
 }
-// Soal per kelompok: jenis soal untuk Surat Pendek, materi untuk Aqidah
+// Soal per kelompok: jenis soal untuk Surat Pendek, materi untuk Aqidah dan Siroh
 function groups(){
-  const out={};
-  if(cfg.subj==="aqidah"){
-    for(const [t,qs] of AQIDAH)if(cfg.topics.has(t))out[t]=qs.map(([q,a,...w])=>({k:"aqidah",name:t,tag:t,q,a,opts:[a,...shuffle(w).slice(0,NW)].map(x=>({id:x,txt:x}))}));
+  const out={},bank=BANKS[cfg.subj];
+  if(bank){
+    for(const [t,qs] of bank[1])if(cfg.topics[cfg.subj].has(t))out[t]=qs.map(([q,a,...w])=>({k:cfg.subj,name:t,tag:t,q,a,opts:[a,...shuffle(w).slice(0,NW)].map(x=>({id:x,txt:x}))}));
   }else{
     const g=gen();for(const t of cfg.types)out[t]=g[t];
   }
@@ -322,25 +428,26 @@ function deal(){
 }
 
 const app=document.getElementById("app");
-let cfg={subj:"surat",surah:new Set(NAMES),types:new Set(Object.keys(TYPES)),topics:new Set(TOPICS),n:10,auto:true};
+const topicsOf=k=>new Set(BANKS[k][1].map(x=>x[0]));
+let cfg={subj:"surat",surah:new Set(NAMES),types:new Set(Object.keys(TYPES)),topics:{aqidah:topicsOf("aqidah"),siroh:topicsOf("siroh")},n:10,auto:true};
 let st=null;
 
 function setup(){
-  const p=pool().length,aq=cfg.subj==="aqidah";
+  const p=pool().length,aq=!!BANKS[cfg.subj];
   const all=cfg.surah.size===NAMES.length;
-  const nAq=AQIDAH.reduce((s,x)=>s+x[1].length,0);
+  const count=k=>BANKS[k][1].reduce((s,x)=>s+x[1].length,0);
   const subjBtn=(k,b,d)=>`<button class="opt" data-sj="${k}" aria-pressed="${cfg.subj===k}"><b>${b}</b><span>${d}</span></button>`;
   const surat=`<div class="lbl">Surah</div>
   <div class="chips">${SURAH.map(([n,,,vs])=>`<button class="chip" data-su="${esc(n)}" aria-pressed="${cfg.surah.has(n)}">${esc(n)} <small>${vs.length} ayat</small></button>`).join("")}
   <button class="ghost" id="all">${all?"Kosongkan":"Pilih semua"}</button></div>
   <div class="lbl">Jenis soal</div>
   <div class="subj">${Object.entries(TYPES).map(([k,[b,d]])=>`<button class="opt" data-ty="${k}" aria-pressed="${cfg.types.has(k)}"><b>${b}</b><span>${d}</span></button>`).join("")}</div>`;
-  const aqidah=`<div class="lbl">Materi</div>
-  <div class="chips">${AQIDAH.map(([t,qs])=>`<button class="chip" data-tp="${esc(t)}" aria-pressed="${cfg.topics.has(t)}">${esc(t)} <small>${qs.length} soal</small></button>`).join("")}</div>`;
+  const materi=aq?`<div class="lbl">Materi</div>
+  <div class="chips">${BANKS[cfg.subj][1].map(([t,qs])=>`<button class="chip" data-tp="${esc(t)}" aria-pressed="${cfg.topics[cfg.subj].has(t)}">${esc(t)} <small>${qs.length} soal</small></button>`).join("")}</div>`:"";
   app.innerHTML=`<section class="panel">
   <h2>Pilih latihan</h2>
-  <div class="subj">${subjBtn("surat","Surat Pendek",`${SURAH.length} surah juz 30`)}${subjBtn("aqidah","Aqidah",`${AQIDAH.length} materi, ${nAq} soal`)}</div>
-  ${aq?aqidah:surat}
+  <div class="subj">${subjBtn("surat","Surat Pendek",`${SURAH.length} surah juz 30`)}${subjBtn("aqidah","Aqidah",`${AQIDAH.length} materi, ${count("aqidah")} soal`)}${subjBtn("siroh","Siroh",`${SIROH.length} nabi, ${count("siroh")} soal`)}</div>
+  ${aq?materi:surat}
   <div class="lbl">Jumlah soal</div>
   <div class="chips">${[5,10,15,20,30].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${cfg.n===n}">${n}</button>`).join("")}</div>
   <div class="lbl">Suara</div>
@@ -352,7 +459,7 @@ function setup(){
   app.querySelectorAll("[data-su]").forEach(b=>b.onclick=()=>{const n=b.dataset.su;cfg.surah.has(n)?cfg.surah.delete(n):cfg.surah.add(n);setup()});
   document.getElementById("all")?.addEventListener("click",()=>{cfg.surah=all?new Set():new Set(NAMES);setup()});
   app.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{const k=b.dataset.ty;cfg.types.has(k)?cfg.types.delete(k):cfg.types.add(k);setup()});
-  app.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const t=b.dataset.tp;cfg.topics.has(t)?cfg.topics.delete(t):cfg.topics.add(t);setup()});
+  app.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const t=b.dataset.tp,s=cfg.topics[cfg.subj];s.has(t)?s.delete(t):s.add(t);setup()});
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;setup()});
   document.getElementById("auto").onclick=()=>{cfg.auto=!cfg.auto;setup()};
   document.getElementById("start").onclick=()=>begin(deal());
@@ -395,7 +502,7 @@ function render(fresh){
 function result(){
   const {res}=st,ok=res.filter(r=>r.ok).length,n=res.length,v=ok/n;
   const wrong=res.filter(r=>!r.ok);
-  const msg=v===1?"MasyaAllah, semuanya benar!":v>=.8?"Hebat! Tinggal sedikit lagi.":v>=.5?`Bagus! Yuk ${res[0].q.k==="aqidah"?"pelajari lagi materinya":"dengarkan lagi surahnya"}, lalu coba lagi.`:"Ayo belajar lagi, pasti bisa!";
+  const msg=v===1?"MasyaAllah, semuanya benar!":v>=.8?"Hebat! Tinggal sedikit lagi.":v>=.5?`Bagus! Yuk ${BANKS[res[0].q.k]?"pelajari lagi materinya":"dengarkan lagi surahnya"}, lalu coba lagi.`:"Ayo belajar lagi, pasti bisa!";
   const show=r=>r.ay?`<span class="ar" dir="rtl" lang="ar">${esc(r.ay.t)}</span>`:esc(r.txt);
   app.innerHTML=`<section class="panel res">
   <h2>Hasil latihan</h2>
